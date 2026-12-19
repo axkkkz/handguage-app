@@ -102,7 +102,42 @@
     // เอาภาพเปิดออกเมื่อ Flutter วาดเฟรมแรกแล้ว (แยกจากบล็อกข้างบนที่ flutter_native_splash เขียนทับได้)
     window.addEventListener("flutter-first-frame", removeSplashFromWeb);
   </script>
-  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+  <style id="loading-note-style">
+    #loading-note {
+      position: fixed; left: 24px; right: 24px; bottom: 15%;
+      text-align: center; color: #fff; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      opacity: 0; transition: opacity .4s; pointer-events: none;
+    }
+    #loading-note.show { opacity: 1; }
+    #loading-note small { display: block; margin-top: 6px; font-size: 13px; opacity: .85; }
+  </style>
+  <script id="loading-note-script">
+    // เน็ตช้า: ภาพเปิดค้างนานโดยไม่มีอะไรบอก หลัง 4 วินาทีขึ้นข้อความว่ากำลังโหลด (ไทย+อังกฤษ)
+    // หลัง 20 วินาทีบอกว่าถ้านานเกินลองโหลดหน้าใหม่ ข้อความหายเมื่อแอพวาดเฟรมแรก
+    (function () {
+      var timers = [];
+      function note() { return document.getElementById("loading-note"); }
+      function show(main, sub) {
+        var n = note(); if (!n) return;
+        n.innerHTML = main + (sub ? "<small>" + sub + "</small>" : "");
+        n.className = "show";
+      }
+      timers.push(setTimeout(function () {
+        show("กำลังโหลด Handguage... ครั้งแรกบนเน็ตช้าอาจใช้เวลาสักครู่",
+             "Loading Handguage... the first visit can take a while on a slow connection.");
+      }, 4000));
+      timers.push(setTimeout(function () {
+        show("ยังโหลดอยู่ ถ้านานเกินไป ลองโหลดหน้านี้ใหม่",
+             "Still loading. If it takes too long, try reloading this page.");
+      }, 20000));
+      window.addEventListener("flutter-first-frame", function () {
+        timers.forEach(clearTimeout);
+        var n = note(); if (n) n.remove();
+      });
+    })();
+  </script>
+  <!-- ให้ผู้ใช้ซูมได้ (สายตาเลือนราง) ไม่ล็อกขนาด -->
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
 </head>
 <body>
   <picture id="splash">
@@ -110,6 +145,7 @@
       <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
       <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
   </picture>
+  <div id="loading-note" role="status" aria-live="polite"></div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

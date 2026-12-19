@@ -40,23 +40,24 @@
   <header>
     <img src="../icons/Icon-192.png" alt="">
     <h1>Handguage</h1>
-    <p class="tagline">เรียนภาษามือ ASL ด้วยวิดีโอ แบบทดสอบ ภารกิจรายวัน และกล้องจำท่ามือ
-      <span class="en">Learn ASL with videos, quizzes, daily quests and camera recognition</span></p>
+    <p class="tagline">เรียนภาษามือ ASL ด้วยวิดีโอ แบบทดสอบ ภารกิจรายวัน และกล้องช่วยตรวจท่า (ทดลอง)
+      <span class="en">Learn ASL with videos, quizzes, daily quests and an experimental camera sign check</span></p>
   </header>
 
   <section class="card">
     <h2>ใช้ได้ทันทีในเบราว์เซอร์</h2>
     <p>ใช้ได้ทั้ง iPhone และ Android ไม่ต้องติดตั้ง ต้องมีอินเทอร์เน็ต</p>
-    <a class="button primary" href="../">เปิดเว็บแอป <span class="en" style="color:#E3E8FF">Open the web app</span></a>
+    <a class="button primary" href="../">เปิดเว็บแอพ <span class="en" style="color:#E3E8FF">Open the web app</span></a>
+    <p>อยากได้ไอคอนบนหน้าจอ <span class="en">Add an icon to your home screen</span></p>
     <ol class="steps">
-      <li>อยากได้ไอคอนบนหน้าจอ: iPhone กดปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</li>
-      <li>Android: เมนูของ Chrome แล้วเลือก "เพิ่มลงในหน้าจอหลัก"</li>
+      <li>iPhone: กดปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</li>
+      <li>Android: เปิดเมนูของ Chrome แล้วเลือก "เพิ่มลงในหน้าจอหลัก"</li>
     </ol>
   </section>
 
   <section class="card">
-    <h2>แอป Android</h2>
-    <p>มีโหมดออฟไลน์ และกล้องจับมือเร็วกว่าในเบราว์เซอร์ ไฟล์ประมาณ <span id="apk-size">54</span> MB</p>
+    <h2>แอพ Android</h2>
+    <p>มีโหมดออฟไลน์ (ดาวน์โหลดวิดีโอไว้ดูได้) ทดสอบบนเครื่องจำลองแล้ว ยังไม่ได้ลองบนมือถือจริง ไฟล์ประมาณ <span id="apk-size">54</span> MB</p>
     <a class="button secondary" href="https://github.com/axkkkz/handguage-app/releases/latest/download/handguage-arm64-v8a.apk">ดาวน์โหลด APK <span class="en">Download the Android app</span></a>
     <ol class="steps">
       <li>เปิดไฟล์ที่ดาวน์โหลด แล้วอนุญาต "ติดตั้งแอปที่ไม่รู้จัก" เมื่อเครื่องถาม</li>
@@ -76,10 +77,18 @@
   <section class="card notice">
     <h2>ควรรู้ก่อนใช้</h2>
     <ul>
-      <li>นี่คือเดโมที่ไม่ใช่เชิงพาณิชย์ วิดีโอท่ามือมาจากชุดข้อมูลวิจัย WLASL</li>
-      <li>คำอธิบายวิธีทำท่าเขียนโดยผู้พัฒนา ยังไม่ได้ตรวจโดยผู้ใช้ภาษามือ</li>
-      <li>กล้องจำท่ามือเป็นฟีเจอร์ทดลอง ภาพจากกล้องประมวลผลในเครื่องของคุณ ไม่ถูกบันทึกหรือส่งออก</li>
-      <li>ความคืบหน้าเก็บในเครื่องหรือเบราว์เซอร์ของคุณเท่านั้น ไม่มีบัญชีผู้ใช้</li>
+      <li>นี่คือเดโมที่ไม่ใช่เชิงพาณิชย์ วิดีโอท่ามือมาจากชุดข้อมูลวิจัย WLASL
+        <span class="en">A non-commercial demo. Sign videos come from the WLASL research dataset.</span></li>
+      <li>คำอธิบายวิธีทำท่าเขียนโดยผู้พัฒนา ยังไม่ได้ตรวจโดยผู้ใช้ภาษามือ ASL
+        <span class="en">The "how to sign" notes were written by the developers and not yet checked by ASL signers.</span></li>
+      <li>กล้องช่วยตรวจท่าเป็นฟีเจอร์ทดลอง ตรวจแบบคร่าวๆ วัดผลบนคลิปวิดีโอเท่านั้น ยังไม่ได้วัดกับมือจริงบนมือถือ
+        <span class="en">The camera check is experimental and rough. It was measured on video clips only, not on real hands on a phone.</span></li>
+      <li>โมเดลตัวอักษรฝึกจากข้อมูลที่ไม่ระบุไลเซนส์ ใช้ได้เฉพาะงานไม่เชิงพาณิชย์
+        <span class="en">The letter model was trained on data with no stated license, so it is for non-commercial use only.</span></li>
+      <li>ภาพจากกล้องประมวลผลในเครื่องของคุณ ไม่ถูกบันทึกหรือส่งออก
+        <span class="en">Camera images are processed on your device and are never saved or sent.</span></li>
+      <li>ความคืบหน้าเก็บในเครื่องหรือเบราว์เซอร์ของคุณเท่านั้น ไม่มีบัญชีผู้ใช้
+        <span class="en">Progress stays on your device or in your browser. There is no account.</span></li>
     </ul>
   </section>
 </main>
